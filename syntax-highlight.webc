@@ -3,7 +3,7 @@ export default function() {
 	let errorPrefix = "[11ty/eleventy-plugin-syntaxhighlight] <syntax-highlight> WebC component: ";
 
 	if(!this.slots || !this.slots.text) {
-		throw new Error(errorPrefix + "requires WebC v0.6.0");
+		throw new Error(errorPrefix + "requires WebC v0.12.0");
 	}
 
 	if(!this.helpers || !this.helpers.highlight) {
