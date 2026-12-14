@@ -34,7 +34,7 @@
   },
   "homepage": "https://www.11ty.dev/docs/plugins/syntaxhighlight/",
   "11ty": {
-    "compatibility": ">=0.5.4"
+    "compatibility": ">=3.0.0"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",

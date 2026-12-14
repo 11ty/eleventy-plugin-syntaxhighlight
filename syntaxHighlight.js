@@ -31,7 +31,7 @@ export default function(eleventyConfig, options){
     let [language, ...highlightNumbers] = (args || "").split(" ");
 
     // Issue #77 avoid issues when nesting code blocks inside other elements (e.g. <div>{% highlight %}…</div>), introducing extra paragraphs
-    if(this.page.inputPath.endsWith(".md")) {
+    if(this.page?.inputPath?.endsWith(".md")) {
       let highlightNumbersStr = highlightNumbers.length > 0 ? `/${highlightNumbers.join("/")}` : "";
       return `\n\n${TRIPLE_BACKTICK}${language || ""}${highlightNumbersStr}
 ${content}
