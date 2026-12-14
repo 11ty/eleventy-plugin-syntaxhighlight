@@ -1,25 +1,26 @@
-import test from "ava";
+import test from "node:test";
+import assert from "node:assert/strict";
 import hasTemplateFormat from "../src/hasTemplateFormat.js";
 
-test("hasTemplateFormats", t => {
-  t.true(hasTemplateFormat("*", "liquid"));
-  t.false(hasTemplateFormat([], "liquid"));
+test("hasTemplateFormats", () => {
+  assert.equal(hasTemplateFormat("*", "liquid"), true);
+  assert.equal(hasTemplateFormat([], "liquid"), false);
 
   // options not specified, defaults to *
-  t.true(hasTemplateFormat(undefined, "liquid"));
-  t.false(hasTemplateFormat(null, "liquid"));
+  assert.equal(hasTemplateFormat(undefined, "liquid"), true);
+  assert.equal(hasTemplateFormat(null, "liquid"), false);
 
-  t.true(hasTemplateFormat("*", false));
-  t.false(hasTemplateFormat([], false));
+  assert.equal(hasTemplateFormat("*", false), true);
+  assert.equal(hasTemplateFormat([], false), false);
 
   // options not specified, defaults to *
-  t.true(hasTemplateFormat(undefined, false));
-  t.false(hasTemplateFormat(null, false));
+  assert.equal(hasTemplateFormat(undefined, false), true);
+  assert.equal(hasTemplateFormat(null, false), false);
 
-  t.true(hasTemplateFormat(["*"], "liquid"));
-  t.true(hasTemplateFormat(["liquid"], "liquid"));
-  t.true(hasTemplateFormat(["liquid", "njk"], "liquid"));
-  t.true(hasTemplateFormat(["liquid", "njk"], "njk"));
-  t.true(hasTemplateFormat(["liquid", "njk", "md"], "md"));
-  t.false(hasTemplateFormat(["liquid", "njk", "md"], "pug"));
+  assert.equal(hasTemplateFormat(["*"], "liquid"), true);
+  assert.equal(hasTemplateFormat(["liquid"], "liquid"), true);
+  assert.equal(hasTemplateFormat(["liquid", "njk"], "liquid"), true);
+  assert.equal(hasTemplateFormat(["liquid", "njk"], "njk"), true);
+  assert.equal(hasTemplateFormat(["liquid", "njk", "md"], "md"), true);
+  assert.equal(hasTemplateFormat(["liquid", "njk", "md"], "pug"), false);
 });

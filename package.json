@@ -12,7 +12,7 @@
     "src/"
   ],
   "scripts": {
-    "test": "npx ava",
+    "test": "node --test test/*Test.js",
     "start": "npx @11ty/eleventy --input=demo --output=demo/_site --config=demo/eleventy-config.js --serve"
   },
   "repository": {
@@ -38,20 +38,11 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "ava": "^6.4.1",
     "markdown-it": "^14.1.0"
   },
   "dependencies": {
     "entities": "^7.0.0",
     "prismjs": "^1.30.0"
-  },
-  "ava": {
-    "environmentVariables": {},
-    "failFast": false,
-    "files": [
-      "./test/*.js",
-      "./test/*.cjs"
-    ]
   },
   "type": "module"
 }
